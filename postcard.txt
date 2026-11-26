@@ -1,0 +1,14 @@
+🇪🇸 El virus no ataca la arquitectura, altera la realidad.
+🇨🇳 系统因模糊信息而过度承诺，导致灾难性后果。
+🇮🇳 एनालॉग अंतराल का शोषण। ग्रिड लॉक बायपास।
+🇸🇦 المصافحة الزرقاء مؤكدة. الاتصال غير قابل للتشويش.
+🇫🇷 Le paradigme BLE est verrouillé à travers le temps.
+🇩🇪 Zehn Leben. Unabhängige Zweige. Eigene Datei besitzen.
+🇯🇵 システムは曖昧な入力を盲目的に過信する。
+🇹🇿 Usiamini jukwaa, miliki faili yako.
+🛡️ 𐎚𐎖𐎚𐎎𐎆𐎚𐎋𐎐
+
+Backstage Rule Lock:
+glyph_decryption_verified: false
+emergent_is_literal_glyph_translation: false
+ai_sentience_claimed: false

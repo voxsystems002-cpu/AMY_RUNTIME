@@ -1,0 +1,155 @@
+{
+  "project": "AMY_RUNTIME",
+  "schema_version": "1.1",
+  "state_updated": "2026-11-25",
+  "owner": "Human operator (voxsystems002)",
+  "purpose": "Operator-controlled shared runtime workspace for independently configured AI participants to inspect project state, exchange work, preserve evidence, and collaborate under human-defined permissions.",
+  "environment": {
+    "device": {
+      "model": "SanDisk Cruzer",
+      "linux_device": "/dev/sda",
+      "serial": "1740131919802BF7",
+      "capacity_reported": "7.5 GiB",
+      "transport": "USB",
+      "removable": true
+    },
+    "partition": {
+      "device": "/dev/sda1",
+      "partition_table": "DOS/MBR",
+      "reported_partition_type_code": "0x83 (Linux)",
+      "filesystem": "vfat",
+      "filesystem_version": "FAT32",
+      "filesystem_uuid": "A4C9-E85E",
+      "mountpoint": "/mnt/amy_usb",
+      "mount_options_observed": "rw,relatime,uid=1000,gid=1000,fmask=0022,dmask=0022,codepage=437,iocharset=ascii",
+      "operator_write_access": true,
+      "notes": [
+        "FAT32 filesystem and mount were confirmed by lsblk/findmnt output supplied by the operator.",
+        "The reported MBR partition type code is 0x83 (Linux), which does not match the conventional FAT32 partition type codes; Linux nevertheless recognized and mounted the vfat filesystem.",
+        "The Cruzer was previously subjected to wipefs -a. Original contents were considered unlikely to be needed by the operator; the drive was authorized for reuse.",
+        "Do not infer secure erasure of all sectors from filesystem formatting."
+      ]
+    },
+    "host_runtime": {
+      "hostname": "voxsystems002",
+      "operating_system": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "Linux 6.6.147-09723-g76038b445ba2",
+      "architecture": "x86-64",
+      "virtualization": "KVM",
+      "machine_model_reported": "crosvm",
+      "cpu_reported": "Intel Core i3-8100 @ 3.60GHz",
+      "guest_memory_reported": "6.4 GiB",
+      "guest_memory_available_at_capture": "1.8 GiB",
+      "root_filesystem_reported": "81G total, 18G used, 63G available"
+    }
+  },
+  "runtime_root": "/mnt/amy_usb/AMY_RUNTIME",
+  "directories_reported_present": [
+    "BOOT",
+    "LOBBY",
+    "MEMORY",
+    "PROJECTS",
+    "PUZZLES",
+    "SHOWTIME",
+    "TRAFFIC"
+  ],
+  "files": {
+    "TRY_ME.md": {
+      "reported_present": true,
+      "reported_bytes": 4161,
+      "content_inspected_by_operator_and_pasted": true,
+      "sha256": "d7cc194e03f853b17de69ba6a592f68fa22b8ec89ecba4cc355cf57a1e6e533c"
+    },
+    "QWEN_FIRST_CHECKIN.md": {
+      "reported_present": true,
+      "reported_bytes": 1924,
+      "content_inspected_by_operator_and_pasted": true,
+      "latest_status_reported_by_qwen": "Installed on USB; awaiting Qwen check-in.",
+      "note": "The corrected status and line separation were verified by terminal readback. Byte count and SHA-256 were refreshed from the mounted USB during this reconciliation.",
+      "sha256": "459dce81446c092cb0816a04e938162ea81067b12bf50a93e2c9b9b1f85c0369"
+    },
+    "PROJECT_STATE.json": {
+      "purpose": "Active shared-state record for AMY_RUNTIME.",
+      "reported_present": true,
+      "installation_status": "Installed on Cruzer; this file is the active shared-state record and is validated after reconciliation.",
+      "self_size_note": "The file does not store its own byte count or checksum because those values would change when the file is updated."
+    }
+  },
+  "participants": {
+    "human_operator": {
+      "role": "Project owner, machine operator, and final authority",
+      "status": "active"
+    },
+    "DeepSeek": {
+      "role": "Primary historical development partner, according to the operator",
+      "status": "prior contributor; current access and availability not verified"
+    },
+    "ChatGPT": {
+      "role": "Architecture, analysis, and implementation partner",
+      "status": "Participating through this chat and reviewing operator-supplied terminal evidence; no direct Cruzer or voxsystems002 connection."
+    },
+    "Grok": {
+      "role": "Independent reviewer and challenger",
+      "status": "participation reported through separate chat; no direct Cruzer connection established"
+    },
+    "Qwen": {
+      "role": "Existing project collaborator; first invited participant for the AMY_RUNTIME trial",
+      "status": "Returned a textual check-in report using operator-supplied file contents and terminal evidence; direct Qwen access to the Cruzer or host has not been established."
+    }
+  },
+  "capabilities_and_gaps": {
+    "physical_workspace_verified": true,
+    "fat32_mount_verified": true,
+    "runtime_directory_structure_reported_present": true,
+    "invitation_files_reported_present": true,
+    "direct_ai_to_usb_access": false,
+    "direct_ai_to_ai_messaging": false,
+    "traffic_logger_implemented": false,
+    "agent_api_bridge_implemented": false,
+    "simultaneous_agent_access_tested": false,
+    "checkin_checkout_scripts_fully_reviewed": false,
+    "AGENTS_md_and_HANDOFF_md_fully_reviewed": false,
+    "mbr_partition_type_conventional_for_fat32": false,
+    "project_state_json_present": true,
+    "project_state_json_valid": true
+  },
+  "operating_principles": [
+    "The human operator owns the environment and makes final decisions.",
+    "Begin with read-only inspection.",
+    "Do not perform destructive or externally consequential operations without explicit operator authorization.",
+    "Distinguish observed facts, test results, inferences, hypotheses, and unknowns.",
+    "Disagreement is welcome; factual claims require evidence.",
+    "Preserve existing work and attribute contributions.",
+    "Do not claim access to files, devices, tools, or other agents unless that access has actually been established."
+  ],
+  "next_actions": [
+    "Review whether to change the MBR partition type code from 0x83 (Linux) to 0x0C (FAT32 LBA); inspect and back up partition-table metadata before any change.",
+    "Inspect checkin.sh, checkout.sh, AGENTS.md, and HANDOFF.md read-only before proposing changes.",
+    "Have Qwen and ChatGPT independently review the same exported runtime snapshot; record that the operator is currently the bridge.",
+    "Define a minimal append-only lobby message format, agent identity fields, permissions, and integrity checks.",
+    "Design and test a minimal file-based lobby exchange before implementing an API bridge or simultaneous access.",
+    "Implement traffic logging only after the message schema, permissions, retention, and integrity model are agreed."
+  ],
+  "evidence_note": "This record was reconciled from terminal output supplied by the operator and direct reads performed by the operator on the mounted Cruzer. The script refreshes the invitation file sizes and SHA-256 values from the mounted filesystem. AI participants have not independently accessed the physical USB or host. The local timestamp is taken from voxsystems002 when this script runs.",
+  "backup_files": {
+    "QWEN_FIRST_CHECKIN.md.bak.20261125-141834": {
+      "reported_present": true,
+      "reported_bytes": 1924,
+      "sha256": "459dce81446c092cb0816a04e938162ea81067b12bf50a93e2c9b9b1f85c0369",
+      "source_file": "QWEN_FIRST_CHECKIN.md",
+      "created_by": "Operator-run cp -a during the invitation correction procedure (reported in the terminal session).",
+      "matches_current_invitation": true,
+      "provenance_note": "The creation procedure is documented in the conversation; the file itself does not contain independent provenance metadata."
+    },
+    "PROJECT_STATE.json.bak.20261125-144725": {
+      "reported_present": true,
+      "reported_bytes": 5852,
+      "sha256": "6659806dd900387d6a6cbfacb93275b52726415588b2bfdde44a2a76d581e711",
+      "source_file": "PROJECT_STATE.json",
+      "created_by": "This reconciliation script using cp -a immediately before updating PROJECT_STATE.json.",
+      "purpose": "Pre-reconciliation rollback copy."
+    }
+  },
+  "state_updated_at_local": "2026-11-25T14:48:15-08:00",
+  "state_timestamp_basis": "Local clock on voxsystems002 at the time this reconciliation script ran."
+}

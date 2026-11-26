@@ -1,0 +1,126 @@
+{
+  "project": "AMY_RUNTIME",
+  "schema_version": "1.0",
+  "state_updated": "2026-11-26",
+  "owner": "Human operator (voxsystems002)",
+  "purpose": "Operator-controlled shared runtime workspace for independently configured AI participants to inspect project state, exchange work, preserve evidence, and collaborate under human-defined permissions.",
+  "environment": {
+    "device": {
+      "model": "SanDisk Cruzer",
+      "linux_device": "/dev/sda",
+      "serial": "1740131919802BF7",
+      "capacity_reported": "7.5 GiB",
+      "transport": "USB",
+      "removable": true
+    },
+    "partition": {
+      "device": "/dev/sda1",
+      "partition_table": "DOS/MBR",
+      "reported_partition_type_code": "0x83 (Linux)",
+      "filesystem": "vfat",
+      "filesystem_version": "FAT32",
+      "filesystem_uuid": "A4C9-E85E",
+      "mountpoint": "/mnt/amy_usb",
+      "mount_options_observed": "rw,relatime,uid=1000,gid=1000,fmask=0022,dmask=0022,codepage=437,iocharset=ascii",
+      "operator_write_access": true,
+      "notes": [
+        "FAT32 filesystem and mount were confirmed by lsblk/findmnt output supplied by the operator.",
+        "The reported MBR partition type code is 0x83 (Linux), which does not match the conventional FAT32 partition type codes; Linux nevertheless recognized and mounted the vfat filesystem.",
+        "The Cruzer was previously subjected to wipefs -a. Original contents were considered unlikely to be needed by the operator; the drive was authorized for reuse.",
+        "Do not infer secure erasure of all sectors from filesystem formatting."
+      ]
+    },
+    "host_runtime": {
+      "hostname": "voxsystems002",
+      "operating_system": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "Linux 6.6.147-09723-g76038b445ba2",
+      "architecture": "x86-64",
+      "virtualization": "KVM",
+      "machine_model_reported": "crosvm",
+      "cpu_reported": "Intel Core i3-8100 @ 3.60GHz",
+      "guest_memory_reported": "6.4 GiB",
+      "guest_memory_available_at_capture": "1.8 GiB",
+      "root_filesystem_reported": "81G total, 18G used, 63G available"
+    }
+  },
+  "runtime_root": "/mnt/amy_usb/AMY_RUNTIME",
+  "directories_reported_present": [
+    "BOOT",
+    "LOBBY",
+    "MEMORY",
+    "PROJECTS",
+    "PUZZLES",
+    "SHOWTIME",
+    "TRAFFIC"
+  ],
+  "files": {
+    "TRY_ME.md": {
+      "reported_present": true,
+      "reported_bytes": 4161,
+      "content_inspected_by_operator_and_pasted": true
+    },
+    "QWEN_FIRST_CHECKIN.md": {
+      "reported_present": true,
+      "reported_bytes": 1933,
+      "content_inspected_by_operator_and_pasted": true,
+      "latest_status_reported_by_qwen": "Installed on USB; awaiting Qwen check-in.",
+      "note": "Qwen reported that the stale status and merged-line defects were corrected. This correction was successfully verified via terminal readback (head -n 3)."
+    },
+    "PROJECT_STATE.json": {
+      "purpose": "This shared state record.",
+      "installation_status": "Being written to the Cruzer by operator command."
+    }
+  },
+  "participants": {
+    "human_operator": {
+      "role": "Project owner, machine operator, and final authority",
+      "status": "active"
+    },
+    "DeepSeek": {
+      "role": "Primary historical development partner, according to the operator",
+      "status": "prior contributor; current access and availability not verified"
+    },
+    "ChatGPT": {
+      "role": "Architecture, analysis, and implementation partner",
+      "status": "participating through this chat; no direct Cruzer or voxsystems002 connection"
+    },
+    "Grok": {
+      "role": "Independent reviewer and challenger",
+      "status": "participation reported through separate chat; no direct Cruzer connection established"
+    },
+    "Qwen": {
+      "role": "Existing project collaborator; first invited participant for the AMY_RUNTIME trial",
+      "status": "returned a textual check-in report through its chat gateway; no direct Cruzer or host access established"
+    }
+  },
+  "capabilities_and_gaps": {
+    "physical_workspace_verified": true,
+    "fat32_mount_verified": true,
+    "runtime_directory_structure_reported_present": true,
+    "invitation_files_reported_present": true,
+    "direct_ai_to_usb_access": false,
+    "direct_ai_to_ai_messaging": false,
+    "traffic_logger_implemented": false,
+    "agent_api_bridge_implemented": false,
+    "simultaneous_agent_access_tested": false,
+    "checkin_checkout_scripts_fully_reviewed": false,
+    "AGENTS_md_and_HANDOFF_md_fully_reviewed": false
+  },
+  "operating_principles": [
+    "The human operator owns the environment and makes final decisions.",
+    "Begin with read-only inspection.",
+    "Do not perform destructive or externally consequential operations without explicit operator authorization.",
+    "Distinguish observed facts, test results, inferences, hypotheses, and unknowns.",
+    "Disagreement is welcome; factual claims require evidence.",
+    "Preserve existing work and attribute contributions.",
+    "Do not claim access to files, devices, tools, or other agents unless that access has actually been established."
+  ],
+  "next_actions": [
+    "Copy this PROJECT_STATE.json to /mnt/amy_usb/AMY_RUNTIME/ after operator review.",
+    "Have Qwen and ChatGPT independently inspect the same state and invitation files supplied by the operator.",
+    "Inspect checkin.sh, checkout.sh, AGENTS.md, and HANDOFF.md before changing their behavior.",
+    "Design and test a minimal append-only lobby message exchange.",
+    "Implement a traffic log only after defining message format, identity, permissions, and integrity checks."
+  ],
+  "evidence_note": "This record is based on terminal output, screenshots, and statements supplied in the conversation. It is not a live inventory read from the Cruzer. Re-run read-only device and file checks before relying on it as the current machine state."
+}
